@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual MIDE GLOBAL - Guia Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --accent-color: #0f3460;
+            --highlight-color: #e94560;
+            --text-light: #f5f5f5;
+            --text-dark: #333;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --info-color: #2196f3;
+            --gold-color: #FFD700;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(26, 26, 46, 0.95);
+            color: var(--text-light);
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #f5f5f5, #e94560);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            color: #ddd;
+        }
+
+        .nav-menu {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-menu h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .nav-button {
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+            font-family: inherit;
+        }
+
+        .nav-button:hover {
+            background: var(--highlight-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.3);
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--highlight-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .section h3 {
+            color: var(--accent-color);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .plans-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .plan-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .plan-card.premium {
+            background: linear-gradient(135deg, var(--gold-color) 0%, #FFA500 100%);
+        }
+
+        .plan-card h4 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .plan-price {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .plan-features {
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .plan-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: scale(1.05);
+        }
+
+        .feature-card h4 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid var(--info-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid var(--warning-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid var(--success-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            list-style-type: none;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        li:before {
+            content: "▸";
+            color: var(--highlight-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--highlight-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin: 2px;
+        }
+
+        .badge-gold {
+            background: var(--gold-color);
+            color: #333;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        footer {
+            background: rgba(26, 26, 46, 0.95);
+            color: var(--text-light);
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-button {
+                width: 80%;
+                text-align: center;
+            }
+
+            .plan-price {
+                font-size: 2em;
+            }
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--highlight-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .scroll-to-top:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .comparison-table {
+            width: 100%;
+            margin-top: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            text-align: center;
+            background: white;
+        }
+
+        .comparison-table tr:nth-child(even) td {
+            background: #f9f9f9;
+        }
+
+        .check {
+            color: var(--success-color);
+            font-size: 1.2em;
+        }
+
+        .times {
+            color: var(--highlight-color);
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MIDE GLOBAL</h1>
+            <p class="subtitle">Manual Completo de Operações e Regras</p>
+        </header>
+
+        <nav class="nav-menu">
+            <h2>Navegação Rápida</h2>
+            <div class="nav-buttons">
+                <button class="nav-button" onclick="scrollToSection('planos')">Planos e Valores</button>
+                <button class="nav-button" onclick="scrollToSection('pagamento')">Pagamento</button>
+                <button class="nav-button" onclick="scrollToSection('contas')">Tipos de Conta</button>
+                <button class="nav-button" onclick="scrollToSection('plataforma')">Plataforma</button>
+                <button class="nav-button" onclick="scrollToSection('ativos')">Ativos</button>
+                <button class="nav-button" onclick="scrollToSection('taxas')">Taxas</button>
+                <button class="nav-button" onclick="scrollToSection('regras')">Regras</button>
+                <button class="nav-button" onclick="scrollToSection('horarios')">Horários</button>
+                <button class="nav-button" onclick="scrollToSection('saques')">Saques</button>
+            </div>
+        </nav>
+
+        <section id="planos" class="section">
+            <h2>💎 Planos e Valores das Contas</h2>
+            
+            <div class="info-box">
+                <p><strong>📌 Importante:</strong> A MIDE GLOBAL oferece contas desafio com capital de US$ 25.000 até US$ 250.000</p>
+                <p>Todos os valores são em dólares americanos (USD) e incluem acesso completo à plataforma BlackArrow</p>
+            </div>
+
+            <div class="plans-container">
+                <div class="plan-card">
+                    <h4>Conta Starter</h4>
+                    <div class="plan-price">$25K</div>
+                    <ul class="plan-features">
+                        <li>Capital: US$ 25.000</li>
+                        <li>Meta de Lucro: 8%</li>
+                        <li>Drawdown Máximo: 10%</li>
+                        <li>Drawdown Diário: 5%</li>
+                        <li>Ideal para iniciantes</li>
+                        <li>Taxa de ativação promocional</li>
+                    </ul>
+                </div>
+
+                <div class="plan-card">
+                    <h4>Conta Standard</h4>
+                    <div class="plan-price">$50K</div>
+                    <ul class="plan-features">
+                        <li>Capital: US$ 50.000</li>
+                        <li>Meta de Lucro: 8%</li>
+                        <li>Drawdown Máximo: 10%</li>
+                        <li>Drawdown Diário: 5%</li>
+                        <li>Maior alavancagem</li>
+                        <li>Desconto em renovações</li>
+                    </ul>
+                </div>
+
+                <div class="plan-card premium">
+                    <h4>Conta Professional</h4>
+                    <div class="plan-price">$100K</div>
+                    <span class="badge badge-gold">MAIS POPULAR</span>
+                    <ul class="plan-features">
+                        <li>Capital: US$ 100.000</li>
+                        <li>Meta de Lucro: 8%</li>
+                        <li>Drawdown Máximo: 10%</li>
+                        <li>Drawdown Diário: 5%</li>
+                        <li>Melhor custo-benefício</li>
+                        <li>Suporte prioritário</li>
+                    </ul>
+                </div>
+
+                <div class="plan-card">
+                    <h4>Conta Advanced</h4>
+                    <div class="plan-price">$150K</div>
+                    <ul class="plan-features">
+                        <li>Capital: US$ 150.000</li>
+                        <li>Meta de Lucro: 8%</li>
+                        <li>Drawdown Máximo: 10%</li>
+                        <li>Drawdown Diário: 5%</li>
+                        <li>Para traders experientes</li>
+                        <li>Maior potencial de ganhos</li>
+                    </ul>
+                </div>
+
+                <div class="plan-card premium">
+                    <h4>Conta Elite</h4>
+                    <div class="plan-price">$250K</div>
+                    <span class="badge badge-gold">MÁXIMO</span>
+                    <ul class="plan-features">
+                        <li>Capital: US$ 250.000</li>
+                        <li>Meta de Lucro: 8%</li>
+                        <li>Drawdown Máximo: 10%</li>
+                        <li>Drawdown Diário: 5%</li>
+                        <li>Máxima alavancagem</li>
+                        <li>Benefícios exclusivos</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>📊 Comparação de Contas</h3>
+            <div class="table-container">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Características</th>
+                            <th>$25K</th>
+                            <th>$50K</th>
+                            <th>$100K</th>
+                            <th>$150K</th>
+                            <th>$250K</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Capital Disponível</strong></td>
+                            <td>US$ 25.000</td>
+                            <td>US$ 50.000</td>
+                            <td>US$ 100.000</td>
+                            <td>US$ 150.000</td>
+                            <td>US$ 250.000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Meta de Lucro Challenge</strong></td>
+                            <td>US$ 2.000</td>
+                            <td>US$ 4.000</td>
+                            <td>US$ 8.000</td>
+                            <td>US$ 12.000</td>
+                            <td>US$ 20.000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Perda Máxima Total</strong></td>
+                            <td>US$ 2.500</td>
+                            <td>US$ 5.000</td>
+                            <td>US$ 10.000</td>
+                            <td>US$ 15.000</td>
+                            <td>US$ 25.000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Perda Máxima Diária</strong></td>
+                            <td>US$ 1.250</td>
+                            <td>US$ 2.500</td>
+                            <td>US$ 5.000</td>
+                            <td>US$ 7.500</td>
+                            <td>US$ 12.500</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Saques Diários</strong></td>
+                            <td><span class="check">✓</span></td>
+                            <td><span class="check">✓</span></td>
+                            <td><span class="check">✓</span></td>
+                            <td><span class="check">✓</span></td>
+                            <td><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Múltiplas Contas</strong></td>
+                            <td><span class="check">✓</span></td>
+                            <td><span class="check">✓</span></td>
+                            <td><span class="check">✓</span></td>
+                            <td><span class="check">✓</span></td>
+                            <td><span class="check">✓</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="success-box">
+                <h4>🎯 Benefícios Especiais</h4>
+                <ul>
+                    <li>Até <span class="highlight">20 contas simultâneas</span> para escalar resultados</li>
+                    <li>Descontos de até <span class="highlight">80% nas renovações</span></li>
+                    <li>Saques diários após aprovação (exclusivo no Brasil)</li>
+                    <li>Sem taxa de plataforma durante o período ativo</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="pagamento" class="section">
+            <h2>💳 Formas de Pagamento</h2>
+            <div class="info-box">
+                <p><strong>Métodos Aceitos:</strong></p>
+                <ul>
+                    <li>Cartões de crédito <span class="badge">VISA</span> <span class="badge">MASTERCARD</span></li>
+                    <li>Para residentes fora dos EUA: <span class="highlight">Função Internacional Obrigatória</span></li>
+                    <li>Confirmação requer aceitação dos termos de uso</li>
+                    <li>❌ PIX não é aceito para pagamentos</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contas" class="section">
+            <h2>📊 Tipos de Conta</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Conta Challenge</h4>
+                    <p>Conta de avaliação para demonstrar habilidades</p>
+                    <ul>
+                        <li>Com ou sem taxa de ativação</li>
+                        <li>Sem cobrança de comissões</li>
+                        <li>Ambiente de teste</li>
+                        <li>Disponível em Restart</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Conta Mide Pro</h4>
+                    <p>Conta profissional com capital real</p>
+                    <ul>
+                        <li>Acesso após aprovação</li>
+                        <li>Ambiente profissional</li>
+                        <li>Regras de proteção de capital</li>
+                        <li>Saques em dinheiro real</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>🔄 Transição entre Contas</h3>
+            <div class="success-box">
+                <strong>Requisitos para Transição:</strong>
+                <ul>
+                    <li>Mínimo de <span class="highlight">5 dias de operação</span> na Conta Challenge</li>
+                    <li>Alcançar a meta de lucro definida (8% do capital)</li>
+                    <li>Respeitar todas as regras gerais</li>
+                    <li>Saldo inicial na Mide Pro: valor total da conta escolhida</li>
+                </ul>
+            </div>
+
+            <h3>♻️ Renovação e Restart</h3>
+            <ul>
+                <li>Mantém o mesmo valor pago originalmente</li>
+                <li>Preserva descontos aplicados na compra inicial (até 80%)</li>
+                <li>Se o saldo estiver acima do inicial, mantém o saldo atual ao renovar</li>
+                <li><span class="highlight">Restart:</span> Nova chance de avaliação sem esperar renovação mensal</li>
+            </ul>
+        </section>
+
+        <section id="plataforma" class="section">
+            <h2>💻 Plataforma de Negociação</h2>
+            
+            <div class="info-box">
+                <h3>BlackArrow - Plataforma Exclusiva</h3>
+                <ul>
+                    <li><strong>Única plataforma autorizada</strong> pela MIDE GLOBAL</li>
+                    <li>Desenvolvida pela <span class="highlight">Nelogica</span> (empresa brasileira)</li>
+                    <li>Gratuita enquanto a conta estiver ativa</li>
+                    <li>Compatível com dispositivos móveis 📱</li>
+                    <li>Dados em tempo real do mercado</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Restrições Importantes:</strong>
+                <ul>
+                    <li>Proibido usar em múltiplos PCs simultaneamente</li>
+                    <li>Não são aceitas operações por outras plataformas</li>
+                    <li>Uso restrito ao mesmo PC por vez</li>
+                    <li>Todas as operações devem ser feitas exclusivamente no BlackArrow</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="ativos" class="section">
+            <h2>📈 Ativos Liberados para Operação</h2>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Ativo</th>
+                            <th>Descrição</th>
+                            <th>Bolsa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ESFUT</strong></td>
+                            <td>ES</td>
+                            <td>E-Mini S&P 500</td>
+                            <td>CME</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NYFUT</strong></td>
+                            <td>NKD</td>
+                            <td>Nikkei 225</td>
+                            <td>CME</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NQFUT</strong></td>
+                            <td>NQ</td>
+                            <td>E-mini NASDAQ</td>
+                            <td>CME</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="taxas" class="section">
+            <h2>💰 Taxas e Comissões</h2>
+            
+            <div class="feature-grid">
+                <div class="info-box">
+                    <h4>Conta Challenge</h4>
+                    <p><span class="highlight">SEM COBRANÇA</span></p>
+                    <p>Contas de avaliação sem comissões</p>
+                    <p>Sem taxas de corretagem</p>
+                </div>
+                
+                <div class="info-box">
+                    <h4>Conta Mide Pro</h4>
+                    <p><strong>Micro Contrato:</strong> US$ 0,52</p>
+                    <p>Por contrato negociado</p>
+                    <p>Taxas competitivas do mercado</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="regras" class="section">
+            <h2>📋 Regras Operacionais</h2>
+            
+            <h3>📉 Drawdown</h3>
+            <div class="warning-box">
+                <p><strong>Drawdown Máximo Total:</strong> 10% do capital inicial</p>
+                <p><strong>Drawdown Diário:</strong> 5% do capital inicial</p>
+                <p>Representa a queda máxima permitida do valor da conta</p>
+            </div>
+
+            <h3>🔄 Hedging e Flipping</h3>
+            <div class="warning-box">
+                <strong>PROIBIDO</strong> - Práticas não permitidas:
+                <ul>
+                    <li>Hedging (proteção com posições opostas)</li>
+                    <li>Flipping (reversão rápida de posições)</li>
+                    <li>Objetivo: manter integridade das operações</li>
+                </ul>
+            </div>
+
+            <h3>📊 Consistência</h3>
+            <div class="success-box">
+                <ul>
+                    <li>Pilar fundamental para validação de performance</li>
+                    <li>Trajetória sólida e responsável exigida</li>
+                    <li>Demonstração de disciplina no trading</li>
+                    <li>Mínimo de 5 dias de operação</li>
+                </ul>
+            </div>
+
+            <h3>⚙️ Ajustes de Contratos</h3>
+            <ul>
+                <li>✅ Permitidos para adaptação ao mercado</li>
+                <li>❌ Proibido estratégias "all in"</li>
+                <li>❌ Não pode ser usado apenas para contar dia como operado</li>
+            </ul>
+        </section>
+
+        <section id="horarios" class="section">
+            <h2>🕐 Horários de Operação</h2>
+            
+            <div class="info-box">
+                <h3>CME Globex</h3>
+                <p>Segue os horários oficiais da Chicago Mercantile Exchange</p>
+                <p>Operações permitidas apenas durante o pregão regular</p>
+            </div>
+
+            <div class="warning-box">
+                <h3>⛔ Restrições de Horário</h3>
+                <ul>
+                    <li><strong>Overnight/Swing Trade:</strong> NÃO PERMITIDO</li>
+                    <li><strong>Abertura do Mercado à Vista:</strong> Não pode estar posicionado</li>
+                    <li><strong>Durante Notícias:</strong> Zerar todas as posições</li>
+                    <li><strong>Fechamento:</strong> Todas as posições devem ser zeradas</li>
+                    <li><strong>Negociação Noturna:</strong> Proibida em todas as fases</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="saques" class="section">
+            <h2>💵 Saques e Pagamentos</h2>
+            
+            <h3>Primeiro Saque - Critérios de Elegibilidade</h3>
+            <div class="success-box">
+                <ul>
+                    <li>Cumprir todos os critérios estabelecidos</li>
+                    <li>Período mínimo de operação</li>
+                    <li>Respeitar regras de consistência</li>
+                    <li>Alcançar lucro mínimo estabelecido</li>
+                </ul>
+            </div>
+
+            <h3>Forma de Pagamento</h3>
+            <div class="info-box">
+                <ul>
+                    <li>Pagamento via <span class="highlight">Fatura</span></li>
+                    <li>Recibo de Pagamento Autônomo Individual</li>
+                    <li>Sem fornecimento de relatórios adicionais</li>
+                    <li>Saque mínimo estabelecido conforme plano</li>
+                    <li>Processamento em até 24 horas após solicitação</li>
+                </ul>
+            </div>
+
+            <h3>🎯 Percentuais de Repasse</h3>
+            <div class="success-box">
+                <p>Os traders podem receber até <span class="highlight">80% dos lucros</span> gerados na conta Mide Pro</p>
+                <p>Saques diários disponíveis após aprovação (exclusividade no mercado brasileiro)</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>✅ Conformidade e Regulamentação</h2>
+            <div class="success-box">
+                <ul>
+                    <li>Segue todas as regulamentações locais e americanas</li>
+                    <li>Utiliza capital próprio na fase posterior</li>
+                    <li>Modelo de negócio em conformidade legal</li>
+                    <li>Transparência nas operações</li>
+                    <li>Mais de 3 anos de pioneirismo e inovação</li>
+                    <li>Mais de 12 mil traders aprovados</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer>
+            <h3>MIDE GLOBAL</h3>
+            <p>© 2024 - Manual Completo de Operações</p>
+            <p style="margin-top: 10px; opacity: 0.8;">
+                Este documento contém todas as informações essenciais para operar na plataforma MIDE GLOBAL
+            </p>
+            <p style="margin-top: 5px; opacity: 0.6;">
+                Valores e condições sujeitos a alterações. Consulte sempre o site oficial.
+            </p>
+        </footer>
+    </div>
+
+    <div class="scroll-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        ↑
+    </div>
+
+    <script>
+        // Função para rolar até a seção específica
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Mostrar/esconder botão de scroll
+        window.addEventListener('scroll', function() {
+            const scrollButton = document.querySelector('.scroll-to-top');
+            if (window.pageYOffset > 300) {
+                scrollButton.style.display = 'flex';
+            } else {
+                scrollButton.style.display = 'none';
+            }
+        });
+
+        // Animação de entrada para as seções quando ficam visíveis
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar todas as seções
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'all 0.5s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
